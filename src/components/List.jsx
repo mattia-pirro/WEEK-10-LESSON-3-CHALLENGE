@@ -1,4 +1,44 @@
-const MyList = () => {
-};
+import { Component } from "react";
+import { Container, Row } from "react-bootstrap";
+import MyCard from "./Card";
+
+class MyList extends Component {
+  state = {
+    favorites: JSON.parse(localStorage.getItem("favorites")) || [],
+  };
+
+  reloadFavorites = () => {
+    this.setState({
+      favorites: JSON.parse(localStorage.getItem("favorites")) || [],
+    });
+  };
+
+  render() {
+    const { favorites } = this.state;
+
+    return (
+      <main style={{ minHeight: "100vh" }}>
+        <Container fluid className="px-4 mt-4">
+          <h5 className="text-light px-5 fs-4">My List</h5>
+          {favorites.length === 0 ? (
+            <p className="fst-italic text-secondary px-5 py-2">
+              Nessun film nei preferiti
+            </p>
+          ) : (
+            <Row className="py-3 px-5">
+              {favorites.map((movie) => (
+                <MyCard
+                  key={movie.imdbID}
+                  movie={movie}
+                  onFavoriteChange={this.reloadFavorites}
+                />
+              ))}
+            </Row>
+          )}
+        </Container>
+      </main>
+    );
+  }
+}
 
 export default MyList;

@@ -1,5 +1,6 @@
 import { Component } from "react";
 import { Col, Card } from "react-bootstrap";
+import { FaHeart, FaRegHeart } from "react-icons/fa";
 import MyModal from "./Modal";
 import MyTrailerButton from "./TrailerButton";
 import MyInfoButton from "./InfoButton";
@@ -7,6 +8,34 @@ import MyInfoButton from "./InfoButton";
 class MyCard extends Component {
   state = {
     selected: false,
+    favorite: this.isFavorite(),
+  };
+
+  getFavorites() {
+    return JSON.parse(localStorage.getItem("favorites")) || [];
+  }
+
+  isFavorite() {
+    return this.getFavorites().some(
+      (film) => film.imdbID === this.props.movie.imdbID,
+    );
+  }
+
+  toggleFavorite = (e) => {
+    e.stopPropagation();
+    let favorites = this.getFavorites();
+
+    if (this.state.favorite) {
+      favorites = favorites.filter(
+        (film) => film.imdbID !== this.props.movie.imdbID,
+      );
+    } else {
+      favorites.push(this.props.movie);
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    this.setState({ favorite: !this.state.favorite });
+    this.props.onFavoriteChange?.();
   };
 
   openCardModal = () => {
@@ -36,6 +65,17 @@ class MyCard extends Component {
               className="rounded-0"
             />
             <div className="movie-overlay position-absolute bottom-0 rounded-0 start-0 w-100 h-100 p-3 pt-5 text-white">
+              <button
+                type="button"
+                className="btn p-0 border-0 shadow-none position-absolute top-0 end-0 m-2"
+                onClick={this.toggleFavorite}
+              >
+                {this.state.favorite ? (
+                  <FaHeart className="fs-4" style={{ color: "#d82224" }} />
+                ) : (
+                  <FaRegHeart className="fs-4 text-white" />
+                )}
+              </button>
               <div className="d-flex flex-column mt-auto gap-2 justify-content-center align-items-center">
                 <MyTrailerButton movieTitle={movie.Title} />
                 <MyInfoButton movieTitle={movie.Title} />
