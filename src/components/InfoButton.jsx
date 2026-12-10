@@ -5,7 +5,7 @@ const MyInfoButton = ({ movieTitle }) => {
   const handleInfo = (e) => {
     e.stopPropagation();
     const query = encodeURIComponent(movieTitle);
-    const wikipediaUrl = `https://it.wikipedia.org/wiki/Special:Search?search=${query}`;
+    const wikipediaUrl = `https://en.wikipedia.org/wiki/Special:Search?search=${query}`;
     window.open(wikipediaUrl, "_blank", "noopener,noreferrer");
   };
 

@@ -79,7 +79,7 @@ class MyAddForm extends Component {
         <Form onSubmit={this.sendComment} className="mx-1">
           <Row className="mb-2">
             <Form.Group controlId={`comment-${this.props.imdbID}`}>
-              <Form.Label className="text-white">Recensione</Form.Label>
+              <Form.Label className="text-white fs-5">Recensione</Form.Label>
               <Form.Control
                 type="text"
                 placeholder="Scrivi la tua recensione..."
@@ -93,7 +93,7 @@ class MyAddForm extends Component {
 
           <Row className="mb-3">
             <Form.Group controlId={`rating-${this.props.imdbID}`}>
-              <Form.Label className="text-white">Valutazione</Form.Label>
+              <Form.Label className="text-white fs-5">Valutazione</Form.Label>
               <Form.Select
                 className="form-input shadow-none rounded-0"
                 value={rate}
