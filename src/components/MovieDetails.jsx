@@ -71,7 +71,7 @@ class MyMovieDetails extends Component {
     }
 
     return (
-      <main className="mb-4">
+      <main className="mb-4" style={{ minHeight: "60vh" }}>
         <Container fluid className="px-5 mt-4">
           <Row className="mb-3">
             <Col>

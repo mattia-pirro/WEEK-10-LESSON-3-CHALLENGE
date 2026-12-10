@@ -17,6 +17,8 @@ const MyComment = ({ comment, onDelete }) => {
     }
   }
 
+  const autore = comment.author.split("+")[0].split("@")[0];
+
   return (
     <ListGroup.Item
       className="d-flex justify-content-between align-items-center p-3 mx-2"
@@ -27,7 +29,7 @@ const MyComment = ({ comment, onDelete }) => {
           <div>
             <p className="m-0 text-white d-flex align-items-center small">
               <FaUserCircle className="fs-1 d-none d-sm-flex me-0 me-sm-2" />
-              {comment.author}
+              {autore}
             </p>
           </div>
           <div className="my-3 small d-flex align-items-center">
