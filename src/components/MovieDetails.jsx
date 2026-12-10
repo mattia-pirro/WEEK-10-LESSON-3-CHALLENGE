@@ -81,7 +81,7 @@ class MyMovieDetails extends Component {
                 style={{ width: "40px", height: "40px" }}
                 onClick={this.goBack}
               >
-                ❮
+                🠈
               </Button>
             </Col>
           </Row>
