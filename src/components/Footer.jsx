@@ -5,7 +5,7 @@ const MyFooter = () => {
   return (
     <>
       <footer
-        className="navbar py-0 px-5 mt-2"
+        className="navbar py-0 px-5"
         style={{ backgroundColor: "#1A1A1A" }}
         data-bs-theme="dark"
       >
