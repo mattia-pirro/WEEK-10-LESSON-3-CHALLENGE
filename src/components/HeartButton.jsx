@@ -11,9 +11,15 @@ class MyHeartButton extends Component {
   }
 
   isFavorite() {
-    return this.getFavorites().some(
-      (film) => film.imdbID === this.props.movie.imdbID,
-    );
+    const favorites = this.getFavorites();
+
+    for (let i = 0; i < favorites.length; i++) {
+      if (favorites[i].imdbID === this.props.movie.imdbID) {
+        return true;
+      }
+    }
+
+    return false;
   }
 
   toggleFavorite = (e) => {
@@ -30,21 +36,26 @@ class MyHeartButton extends Component {
 
     localStorage.setItem("favorites", JSON.stringify(favorites));
     this.setState({ favorite: !this.state.favorite });
-    this.props.onFavoriteChange?.();
+    if (this.props.onFavoriteChange) {
+      this.props.onFavoriteChange();
+    }
   };
-
   render() {
+    let content;
+
+    if (this.state.favorite) {
+      content = <FaHeart className="fs-4" style={{ color: "#d82224" }} />;
+    } else {
+      content = <FaRegHeart className="fs-4 text-white" />;
+    }
+
     return (
       <button
         type="button"
         className={`btn shadow-none ${this.props.className}`}
         onClick={this.toggleFavorite}
       >
-        {this.state.favorite ? (
-          <FaHeart className="fs-4" style={{ color: "#d82224" }} />
-        ) : (
-          <FaRegHeart className="fs-4 text-white" />
-        )}
+        {content}
       </button>
     );
   }
